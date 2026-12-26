@@ -1,245 +1,105 @@
-#include <stdio.h>
-#include <string.h>
+ # 📦 INVENTORY MANAGEMENT SYSTEM
 
-#define PRODUCT_FILE "products.dat"
-#define TRANS_FILE "transactions.dat"
+<p align="center">
 
-struct Product {
-    int id;
-    char name[40];
-    int quantity;
-    float price;
-};
+  **A C Programming Mini Project**
 
-struct StockTransaction {
-    int productId;
-    char action[10];
-    int quantity;
-};
+  *Smart and Simple Inventory Management Using Structures and File Handling*
 
-void addProduct(void) {
-    struct Product p;
-    FILE *fp = fopen(PRODUCT_FILE, "ab");
+</p>
 
-    if (fp == NULL) {
-        printf("Unable to open product file.\n");
-        return;
-    }
+---
 
-    printf("Enter product ID: ");
-    scanf("%d", &p.id);
+## 📌 About the Project
 
-    printf("Enter product name: ");
-    scanf("%39s", p.name);
+The **Inventory Management System** is a mini project developed using the C programming language as part of the course **26GE005 – Problem Solving Using C**.
 
-    printf("Enter quantity: ");
-    scanf("%d", &p.quantity);
+This application helps small shops and stores manage their product details and stock information efficiently. It provides simple options to add, view, search and update products while maintaining records permanently using file handling.
 
-    printf("Enter unit price: ");
-    scanf("%f", &p.price);
+## ✨ Key Features
 
-    if (p.quantity < 0 || p.price < 0) {
-        printf("Invalid quantity or price.\n");
-        fclose(fp);
-        return;
-    }
+| No. | Feature | Description |
+|---|---|---|
+| 01 | ➕ Add Product | Add new product details |
+| 02 | 📋 Display Products | View all available products |
+| 03 | 🔍 Search Product | Find products using Product ID |
+| 04 | 📥 Stock IN | Increase product quantity |
+| 05 | 📤 Stock OUT | Decrease product quantity |
+| 06 | 📊 Transactions | View stock movement history |
 
-    fwrite(&p, sizeof(struct Product), 1, fp);
-    fclose(fp);
+## 🛠️ Technologies & Concepts Used
 
-    printf("Product saved successfully.\n");
-}
+- **Programming Language:** C
+- **Structures:** Store product and transaction details
+- **Functions:** Organize program operations
+- **File Handling:** Store records permanently
+- **Loops & Conditions:** Manage menu operations
+- **Arrays & Strings:** Handle product information
 
-void displayProducts(void) {
-    struct Product p;
-    FILE *fp = fopen(PRODUCT_FILE, "rb");
+## 📂 Project Files
 
-    if (fp == NULL) {
-        printf("No product records found.\n");
-        return;
-    }
+- `Inventory_Management_System.c` – Main source code
+- `products.dat` – Product records
+- `transactions.dat` – Stock transaction records
+- `README.md` – Project documentation
+- `Inventory_Output_01` to `Inventory_Output_07` – Output screenshots
 
-    printf("\nID\tNAME\t\tQTY\tPRICE\n");
+## ▶️ How to Run the Project
 
-    while (fread(&p, sizeof(struct Product), 1, fp) == 1) {
-        printf("%d\t%-15s\t%d\t%.2f\n",
-               p.id, p.name, p.quantity, p.price);
-    }
+1. Download or clone this repository.
+2. Open the C source file in a C compiler.
+3. Compile the program using GCC:
 
-    fclose(fp);
-}
+   ```bash
+   gcc Inventory_Management_System.c -o inventory
+   ```
 
-void searchProduct(void) {
-    struct Product p;
-    int id, found = 0;
+4. Run the program:
 
-    FILE *fp = fopen(PRODUCT_FILE, "rb");
+   ```bash
+   ./inventory
+   ```
 
-    if (fp == NULL) {
-        printf("No product records found.\n");
-        return;
-    }
+5. Select an option from the displayed menu.
 
-    printf("Enter product ID to search: ");
-    scanf("%d", &id);
+## 👨‍💻 Team Members
 
-    while (fread(&p, sizeof(struct Product), 1, fp) == 1) {
-        if (p.id == id) {
-            printf("\nID: %d\nName: %s\nQuantity: %d\nPrice: %.2f\n",
-                   p.id, p.name, p.quantity, p.price);
-            found = 1;
-            break;
-        }
-    }
+| No. | Name | Register Number |
+|---|---|---|
+| 1 | Nishanth S | 7376262AD289 |
+| 2 | Niranjan Shankar N | 7376262AD288 |
+| 3 | Nithesh P | 7376262AD295 |
 
-    if (!found)
-        printf("Product not found.\n");
+## 🎓 Academic Details
 
-    fclose(fp);
-}
+- **College:** Bannari Amman Institute of Technology
+- **Department:** Artificial Intelligence and Data Science
+- **Course Code:** 26GE005
+- **Course Name:** Problem Solving Using C
+- **Team Number:** 20
+- **Course Faculty:** Sundara Murthy S
+- **Academic Year:** 2026–27
+- **Semester:** I
 
-void updateStock(void) {
-    struct Product p;
-    struct StockTransaction tr;
+## 🎯 Project Objective
 
-    FILE *fp = fopen(PRODUCT_FILE, "rb");
-    FILE *temp = fopen("temp.dat", "wb");
+The main objective of this project is to understand and apply C programming concepts in a real-world application. It helps demonstrate the practical use of structures, functions and file handling.
 
-    int id, amount, found = 0, choice, updated = 0;
+## 🔮 Future Enhancements
 
-    if (fp == NULL || temp == NULL) {
-        printf("Unable to open files.\n");
-        if (fp != NULL) fclose(fp);
-        if (temp != NULL) fclose(temp);
-        return;
-    }
+- Duplicate Product ID checking
+- Low-stock alerts
+- Support for product names with spaces
+- Total inventory value calculation
+- Date and time for stock transactions
+- Graphical user interface
 
-    printf("Enter product ID: ");
-    scanf("%d", &id);
+---
 
-    printf("1. Stock IN  2. Stock OUT: ");
-    scanf("%d", &choice);
+<p align="center">
 
-    printf("Enter quantity: ");
-    scanf("%d", &amount);
+  **Developed with ❤️ using C Programming**
 
-    while (fread(&p, sizeof(struct Product), 1, fp) == 1) {
-        if (p.id == id) {
-            found = 1;
+  *26GE005 – Mini Project | 2026–27*
 
-            if (amount <= 0) {
-                printf("Quantity must be positive.\n");
-            }
-            else if (choice == 1) {
-                p.quantity += amount;
-                updated = 1;
-            }
-            else if (choice == 2 && p.quantity >= amount) {
-                p.quantity -= amount;
-                updated = 1;
-            }
-            else {
-                printf("Invalid choice or insufficient stock.\n");
-            }
-        }
-
-        fwrite(&p, sizeof(struct Product), 1, temp);
-    }
-
-    fclose(fp);
-    fclose(temp);
-
-    if (found) {
-        if (updated) {
-            remove(PRODUCT_FILE);
-            rename("temp.dat", PRODUCT_FILE);
-
-            strcpy(tr.action, choice == 1 ? "IN" : "OUT");
-            tr.productId = id;
-            tr.quantity = amount;
-
-            FILE *tf = fopen(TRANS_FILE, "ab");
-
-            if (tf != NULL) {
-                fwrite(&tr, sizeof(struct StockTransaction), 1, tf);
-                fclose(tf);
-            }
-
-            printf("Stock updated successfully.\n");
-        } else {
-            remove("temp.dat");
-            printf("Stock was not updated.\n");
-        }
-    } else {
-        remove("temp.dat");
-        printf("Product not found.\n");
-    }
-}
-
-void displayTransactions(void) {
-    struct StockTransaction tr;
-    FILE *fp = fopen(TRANS_FILE, "rb");
-
-    if (fp == NULL) {
-        printf("No transaction records found.\n");
-        return;
-    }
-
-    printf("\nPRODUCT ID\tACTION\tQUANTITY\n");
-
-    while (fread(&tr, sizeof(struct StockTransaction), 1, fp) == 1) {
-        printf("%d\t\t%s\t%d\n",
-               tr.productId, tr.action, tr.quantity);
-    }
-
-    fclose(fp);
-}
-
-int main(void) {
-    int choice;
-
-    do {
-        printf("\n===== INVENTORY MANAGEMENT SYSTEM =====\n");
-        printf("1. Add Product\n");
-        printf("2. Display Products\n");
-        printf("3. Search Product\n");
-        printf("4. Update Stock\n");
-        printf("5. Display Transactions\n");
-        printf("6. Exit\n");
-
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
-
-        switch (choice) {
-            case 1:
-                addProduct();
-                break;
-
-            case 2:
-                displayProducts();
-                break;
-
-            case 3:
-                searchProduct();
-                break;
-
-            case 4:
-                updateStock();
-                break;
-
-            case 5:
-                displayTransactions();
-                break;
-
-            case 6:
-                printf("Thank you!\n");
-                break;
-
-            default:
-                printf("Invalid choice.\n");
-        }
-
-    } while (choice != 6);
-
-    return 0;
-}
+</p>
